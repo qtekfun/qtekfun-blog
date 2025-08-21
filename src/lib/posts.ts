@@ -14,7 +14,7 @@ export type PostData = {
 export function getSortedPostsData() {
   const fileNames = fs.readdirSync(postsDirectory);
   const allPostsData = fileNames.map((fileName) => {
-    const id = fileName.replace(/\.md$/, '');
+    const id = fileName.replace(/\.md$/, '').toLowerCase();
     const fullPath = path.join(postsDirectory, fileName);
     const fileContents = fs.readFileSync(fullPath, 'utf8');
     
@@ -40,14 +40,21 @@ export function getAllPostIds() {
   return fileNames.map((fileName) => {
     return {
       params: {
-        id: fileName.replace(/\.md$/, ''),
+        id: fileName.replace(/\.md$/, '').toLowerCase(),
       },
     };
   });
 }
 
 export function getPostData(id: string): PostData {
-  const fullPath = path.join(postsDirectory, `${id}.md`);
+  const fileNames = fs.readdirSync(postsDirectory);
+  const fileName = fileNames.find((name) => name.replace(/\.md$/, '').toLowerCase() === id);
+
+  if (!fileName) {
+    throw new Error(`Post with id "${id}" not found.`);
+  }
+
+  const fullPath = path.join(postsDirectory, fileName);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
 
   const { frontmatter, content } = parseFrontmatter(fileContents);
