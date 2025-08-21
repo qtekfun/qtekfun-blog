@@ -60,7 +60,7 @@ export function getPostData(id: string): PostData {
   const { frontmatter, content } = parseFrontmatter(fileContents);
 
   return {
-    id,
+    id: id.toLowerCase(),
     content,
     ...frontmatter,
   };
