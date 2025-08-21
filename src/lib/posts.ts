@@ -22,7 +22,7 @@ export function getSortedPostsData() {
 
     return {
       id,
-      ...frontmatter,
+      ...(frontmatter as { date: string; title: string; snippet: string }),
     };
   });
 
@@ -51,6 +51,8 @@ export function getPostData(id: string): PostData {
   const fileName = fileNames.find((name) => name.replace(/\.md$/, '').toLowerCase() === id);
 
   if (!fileName) {
+    // This is a fallback for development, should not happen if generateStaticParams is correct.
+    // In a real-world scenario, you'd handle this more gracefully.
     throw new Error(`Post with id "${id}" not found.`);
   }
 
@@ -62,7 +64,7 @@ export function getPostData(id: string): PostData {
   return {
     id: id.toLowerCase(),
     content,
-    ...frontmatter,
+    ...(frontmatter as { date: string; title: string; snippet: string }),
   };
 }
 
