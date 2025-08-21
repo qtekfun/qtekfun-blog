@@ -9,7 +9,7 @@ const Header = () => {
         <div className="flex gap-6 md:gap-10">
           <Link href="/" className="flex items-center space-x-2">
             <Rocket className="h-6 w-6 text-primary" />
-            <span className="inline-block font-bold font-headline text-lg">AstroJournal</span>
+            <span className="inline-block font-bold font-headline text-lg">Qtekfun</span>
           </Link>
           <nav className="flex gap-6">
             <Link href="/" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">

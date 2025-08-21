@@ -6,7 +6,7 @@ import Header from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'AstroJournal',
+  title: 'Qtekfun',
   description: 'A personal blog about space, code, and everything in between.',
 };
 

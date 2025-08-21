@@ -17,9 +17,9 @@ const AboutPage = () => {
             />
         </div>
         <div className="w-full md:w-2/3">
-          <h1 className="text-4xl font-headline font-bold mb-4">About AstroJournal</h1>
+          <h1 className="text-4xl font-headline font-bold mb-4">About Qtekfun</h1>
           <p className="text-muted-foreground mb-6">
-            AstroJournal is a digital canvas where the wonders of the cosmos meet the art of software development. This blog is a personal journey exploring the latest in space exploration, astrophysics, and the technologies that power our discoveries.
+            Qtekfun is a digital canvas where the wonders of the cosmos meet the art of software development. This blog is a personal journey exploring the latest in space exploration, astrophysics, and the technologies that power our discoveries.
           </p>
           <div className="flex items-start gap-4 mb-4">
             <Rocket className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
@@ -30,7 +30,7 @@ const AboutPage = () => {
             <p>Dedicated to crafting clean, efficient, and beautiful code, primarily using modern web technologies like Next.js and Tailwind CSS.</p>
           </div>
           <Button asChild>
-            <a href="/AstroJournal-CV.pdf" download>
+            <a href="/Qtekfun-CV.pdf" download>
               <Download className="mr-2 h-4 w-4" />
               Download CV
             </a>
