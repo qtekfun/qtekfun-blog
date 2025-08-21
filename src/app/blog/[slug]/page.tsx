@@ -2,6 +2,8 @@ import { getPostData, getSortedPostsData } from '@/lib/posts';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import MarkdownRenderer from '@/components/markdown-renderer';
+import SocialShare from '@/components/social-share';
+import { Separator } from '@/components/ui/separator';
 
 type Props = {
   params: { slug: string };
@@ -48,6 +50,13 @@ export default function Post({ params }: Props) {
       </div>
       
       <MarkdownRenderer content={post.content} />
+
+      <Separator className="my-8" />
+
+      <div className="not-prose flex flex-col items-center gap-4">
+        <p className="text-sm font-medium text-muted-foreground">Enjoyed this article? Share it!</p>
+        <SocialShare slug={post.id} title={post.title} />
+      </div>
 
     </article>
   );
